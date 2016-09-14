@@ -1,4 +1,4 @@
-#Generate project skeleton with Yo Gulp Angular
+# Generate project skeleton with Yo Gulp Angular
 
 Angular 1.5 introduces new component instead of the legacy directive and controller, which make it more close to Angular 2 Component in concept.
 
@@ -8,11 +8,11 @@ If you have some knowledge of Gulp, Webpack and ECMAScript 2015, it is better to
 
 ## Generate project via YO
 
-Yo is the famous scaffold tools in NodeJS ecosystem. The templates in YO are called **generators**. You can search them from [https://npmjs.org](https://npmjs.org) directly.
+Yo is the famous scaffold tools in NodeJS ecosystem. The template in YO is called **generator**. 
 
-There are some yo generators existed for use.
+There are lots of yo generators ready for use. You can search them from [https://npmjs.org](https://npmjs.org) directly before starting real work.
 
-[generator-gulp-angular][generator-gulp-angular] is one of my favorite, which is highly starred on Github.com and provides lots of options to generate the base codes.
+[generator-gulp-angular][generator-gulp-angular] is one of my favorite, which is highly starred on Github.com and provides lots of options to generate the project base codes.
 
 Install `yo` and `generator-gulp-angular` globally.
 
@@ -78,7 +78,7 @@ The progress will include:
 2. Install build dependencies via `npm install` command.
 3. Install runtime bower dependencies via `bower install` command.
 
-Please note at the bottom of this info, there are some very useful tips after it is generated.
+Please note the message at the bottom of this info, there are some very useful tips to guide you for the next steps.
 
 Enter the new generated project root folder.
 
@@ -112,10 +112,10 @@ node_modules
 protractor.conf.js  
 ```
 
-* **gulpfile.js** is Gulp configuration file. The gulp tasks are split into small files, and placed in **gulp** folder.
-* **bower.json** is Bower dependencies definition file. And there is another hidden file named **.bowerrc** is the bower configuration file. **bower_components** is the place of the bower dependencies.
-* **package.json** is the configuration file of NPM build system, and **node_modules** is the folder to store NPM dependencies.
-* **karma.conf.js** is the configuration file for Unit testing by Jasmine and Karma.
+* **gulpfile.js** is Gulp configuration file. The Gulp tasks are split into small files, and are placed in the **gulp** folder.
+* **bower.json** is Bower dependencies definition file. And there is another hidden file named **.bowerrc** existed in the root folder which is use for configuring bower. **bower_components** is the place of the bower dependencies.
+* **package.json** is the configuration file of Node build system, and **node_modules** is the folder to place NPM dependencies.
+* **karma.conf.js** is the configuration file for unit testing by Jasmine and Karma.
 * **protractor.conf.js** is the configuration file for End 2 End testing via Protractor.
 
 [generator-gulp-angular]:https://github.com/Swiip/generator-gulp-angular/
