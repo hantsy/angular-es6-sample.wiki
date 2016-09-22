@@ -1,4 +1,4 @@
-# Generate project skeleton with Yo Gulp Angular
+# Create project skeleton
 
 Angular 1.5 introduces new component instead of the legacy directive and controller, which make it more close to Angular 2 Component in concept.
 
@@ -14,13 +14,13 @@ There are lots of yo generators ready for use. You can search them from [https:/
 
 [generator-gulp-angular][generator-gulp-angular] is one of my favorite, which is highly starred on Github.com and provides lots of options to generate the project base codes.
 
-Install `yo` and `generator-gulp-angular` globally.
+Firstly, open your terminal window, and install `yo` and `generator-gulp-angular` globally.
 
 ```bash
 npm install -g yo generator-gulp-angular
 ```
 
-After they are installed sucessfully. Execute the following command in your terminal window.
+After they are installed sucessfully, execute the following command.
 
 ```bash
 yo gulp-angular
@@ -117,5 +117,11 @@ protractor.conf.js
 * **package.json** is the configuration file of Node build system, and **node_modules** is the folder to place NPM dependencies.
 * **karma.conf.js** is the configuration file for unit testing by Jasmine and Karma.
 * **protractor.conf.js** is the configuration file for End 2 End testing via Protractor.
+
+When you execute `gulp serve`, it will run a series of dependent tasks(`watch`, `scripts`, `inject`). eg. processing javascripts, css, assets files.
+
+* **scritps** uses webpack to load app javascripts and transpile the codes to ES5.
+* **inject** will insert runtime dependencies declared in *bower.json* into index.html, it is done by a small tool named *wiredep* automaticially. All project codes can be loadded by ES6 module loader.
+* **watch** will watch all files produced in this project, including css, javascript files. If there are some change saved, the browser will be reloaded via *browserSync* automaticially.
 
 [generator-gulp-angular]:https://github.com/Swiip/generator-gulp-angular/
