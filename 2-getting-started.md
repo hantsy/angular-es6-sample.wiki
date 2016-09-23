@@ -1,8 +1,9 @@
 # Getting started 
 
-I would like embrace Webpack in the new project.
+Gulp Angular generator is simple and stupid, but it does not embrace Angular 1.5 completely now. 
+And I would like use Webpack in the new Angular 1.x project.
 
-AngularClass provides a very simple [NG6-starter](https://github.com/AngularClass/NG6-starter) project with Webpack support.
+AngularClass provides a very simple mininal [NG6-starter](https://github.com/AngularClass/NG6-starter) project with Webpack support. Check the [sample codes](https://github.com/hantsy/angular-es6-sample/vallina) for this post.
 
 ## Create project
 
@@ -12,19 +13,21 @@ Clone a copy directly into your local disk.
 git clone https://github.com/AngularClass/NG6-starter <your project name>
 ```
 
-Let's have a look at the proejct structure.
+Enter the project root folder, let's have a glance at the proejct structure.
 
 ![NG6 Starter](https://github.com/hantsy/angular-es6-sample/wiki/ng6-starter.png)	
 
-**client** is the source of this project.
+The *client* holds all source codes of this project.
 
-Under **client** folder, **index.html** is the entry file of this application. **common** folder is the common place to store *services*, *components*, *driectives* etc which can be used for the whole application scope.
+Under *client*, there is *index.html* file which is the entry of this application. 
 
-And **components** is the place for very page oriented components.
+The *common* folder is the common place to store *services*, *components*, *driectives* etc which can be shared for the whole application scope.
 
-By default, it also provides a simple Gulp task(`gulp component`) to generate components by command line.
+And the *components* is the place for all page oriented components.
 
-Enter the root folder. Generate some page components for use.
+By default, NG6-stater also provides a simple Gulp task(`gulp component`) to generate components quickly.
+
+Execute `gulp component` in the root folder to generate some components for further development use.
 
 ```
 gulp component posts
@@ -34,9 +37,7 @@ gulp component signup
 
 It will generate three folders(posts, signin, signup) in the *components* folder under *client/app*.
 
-Every folder component specific folder includes serveral files. As an example, let's see *posts*.
-
-There are some five files generated.
+Each component specific folder includes serveral files. As an example, let's have a look at *posts* folder.
 
 * *posts.js* is the entry js file of **posts** component.
 * *posts.component.js* is the component definition file.
@@ -56,7 +57,7 @@ import CommonModule from './common/';
 
 It will search the *index.js* file in *common* folder and load it. 
 
-After all entry files are changed to *index.js*, the project file structure should look like.
+I would like change the file name of all entry files to *index.js*. Finally the project file structure should look like(only show *index.js* files).
 
 ```
 |--common
@@ -71,9 +72,9 @@ After all entry files are changed to *index.js*, the project file structure shou
     --index.js
 ```
 
-Every *index.js* defines an Angular modlule.
+In every *index.js* file, it defines an Angular modlule.
 
-For example, the index.js in *common/components/navbar* defines an Angular Module named **navbar**(to avoid naming conflict, I changed module name to **app.common.components.navbar**).
+For example, the *index.js* in *common/components/navbar* defines an Angular Module named **navbar**(to avoid naming conflict, I changed module name to **app.common.components.navbar**).
 
 ```javascript
 import angular from 'angular';
@@ -91,7 +92,7 @@ let navbarModule = angular.module('app.common.components.navbar', [
 export default navbarModule;
 ```
 
-And in the *common/components/index.js* file, import all components module, and define a new Angular Module.
+And in the *common/components/index.js* file, *navbar* is imported, and define a new Angular Module which depends on this *navbar* module.
 
 ```javascript
 import angular from 'angular';
@@ -108,7 +109,7 @@ let commonComponentsModule = angular.module('app.common.components', [
 export default commonComponentsModule;
 ```
 
-And in the *common/index.js* file, it imports component module we defined in  *common/components/index.js* file.
+And in the *common/index.js* file, *commonComponentsModule* is imported, a new Angular Module is defined.
 
 ```javascript
 import angular from 'angular';
@@ -124,17 +125,18 @@ let commonModule = angular.module('app.common', [
 export default commonModule;
 ```
 
-Thus the Angular module definition becomes clear, and looks like a tree structure.
+Thus the Angular module definition becomes clear, and from top to down, it looks like a tree structure.
 
 ```
 App
 |--Common
   |--Components
+     |--Navbar
 ```
 
-By the way, I also like clean the app.js. 
+By the way, I also like do clean on the *app.js*. 
 
-Split the `app.constant()`, `app.run()`, `app.config()` into standalone files.
+Extract the content of `app.constant()`, `app.run()`, `app.config()` from *app.js* into standalone files.
 
 *app.constants.js*:
 
@@ -231,19 +233,19 @@ angular.module('app', requires)
   .run(AppRun);
 ```
 
-As you see, I have added some extra resources into this project.
+As you see, it is more clear now. I also have added some extra resources into this project, you have to install them via NPM.
 
 ## Add extra resources
 
 By default, the NG6-starter repository includes `angular`, `angular-ui-router` from Angular UI team.
 
-Add extra Angular npm packages into this project.
+Add extra Angular NPM packages into this project.
 
 ```
 npm install --save angular-messages angular-touch angular-toastr angular-animate
 ```
 
-Add Bootstrap and FontAwesome into project.
+Add the latest Bootstrap and FontAwesome into project.
 
 ```
 npm install --save font-awesome bootstrap@4.0.0-alpha4 jquery tether
@@ -251,9 +253,7 @@ npm install --save font-awesome bootstrap@4.0.0-alpha4 jquery tether
 
 We use the latest Bootstrap 4.0 here, currently it is still in development stage. 
 
-If you encounter Bootstrap errors like "Bootstrap requires JQuery" etc. when run this project, even you have import them in the app.js file.
-
-Try to add the following configuration into **webpack.config.file**.
+If you encounter Bootstrap errors like "Bootstrap requires JQuery" etc. when run this project, even you have import them in the app.js file, try to add the following configuration into **webpack.config.file** to overcome this issue.
 
 ```
 plugins:[
@@ -287,15 +287,15 @@ module: {
 		{ test: /\.(png|woff|woff2|eot|ttf|svg)(\?v=[0-9]\.[0-9]\.[0-9])?$/, loader: 'url-loader?limit=100000' }
 ```	  
 
-Till now, we have added essential resources to this project. We could add other resources via `npm` when we need it.
+Till now, we have added essential resources to this project. 
 
-## Components
+## Component
 
 We have created several components in before steps.
 
-In Angular 1.5, a component can be an object and register it via `angular.component()`.
+In Angular 1.5, a component can be defined as an ES6 object and register it via `angular.component()`.
 
-Check the content of *posts.component.js* file. It define an object `postsComponent`:
+Check the content of *posts.component.js* file. It define an object named `postsComponent`:
 
 ```javascript
 import template from './posts.html';
@@ -322,7 +322,7 @@ let postsModule = angular.module('posts', [commonSevices, uiRouter])
 
 Different from the previous version, in Angular 1.5, controllers and templates are part of components.
 
-The controller is still handling the event and serving data for template. 
+The controller is still responsive for handling events and serving data bindings for template. 
 
 ```javascript
 class PostsController {
@@ -355,7 +355,7 @@ class PostsController {
 export default PostsController;
 ```
 
-Angular 1.5 ports some words from Angular 2, which make Angular 2 upgrading way looks more smooth. `$onInit` and `$onDestroy` is the component lifecycle hook methods.
+In concept, Angular 1.5 component is very close to Angular 2, which make Angular 2 upgrading way looks more smooth. `$onInit` and `$onDestroy` is the component lifecycle hook methods.
 
 Let's have a look at posts template file: *posts.html*.
 
@@ -395,9 +395,16 @@ Let's have a look at posts template file: *posts.html*.
 </div>
 ```
 
-In the template file, the controller is alias as `$ctrl` by default. You can change it by specifying a `controllerAs` property of component.
+In posts template file, the controller is alias as `$ctrl` by default. You can change it by specifying a `controllerAs` property of component.
 
-In order to run project and preview the posts compoents in browser. You have to define the route.
+```javascript
+let postsComponent = {
+  //...
+  controllerAs:'myCtrl'
+};
+```
+
+In order to run project and preview the result of posts compoent in browser. You have to configure routing of posts.
 
 ## Route
 
@@ -408,7 +415,7 @@ For example:
 1. It contains a state machine to manage the routings.
 2. It supports nested multi-views.
 
-**app** component is the root component. 
+**app** component is the root component of this application. 
 
 In the app template file: `app.html`, insert a `ui-view` directive.
 
@@ -469,9 +476,9 @@ Try to navigate to [http://localhost:3000](http://localhost:3000). You will see 
 
 ![Posts list](https://github.com/hantsy/angular-es6-sample/wiki/posts-list.png)	
 
-Add more components, such as `new-post`, `edit-post`, `post-detail`, and move the generated files in *compoents/posts* folder. Do not care about the content of then, we will implements then later.
+Repeat `gulp component` command and add more components, such as `new-post`, `edit-post`, `post-detail`, and move the generated files in *compoents/posts* folder. Do not care about the content of them, we will implement them later.
 
-Add state config in *compoents/posts/index.js* file.
+Add route config in *compoents/posts/index.js* file.
 
 ```javascript
 //...
@@ -516,9 +523,9 @@ For example:
 <a href="# " ui-sref="app.view-post({id: post.id})">view</a> 
 ``` 
 
-`ui-sref` directive accepts the state name and state params.
+`ui-sref` directive accepts a state name and state params.
 
-If the application is running, it should be sync with browser by default. Try to navigate to *new-post*, *edit-post*, *post-detail* pages by click the links.
+If the application is running, it should be sync with browser by default. Try to navigate to *new-post*, *edit-post*, *post-detail* pages by click these links.
 
 Try to add *posts* and *new-post* link into the *navbar* component.
 
@@ -564,13 +571,13 @@ You will the state transition info in browser console when state is changing.
 
 ![navbar](https://github.com/hantsy/angular-es6-sample/wiki/track.png)	
 
-And you can view the state change when route to new state by `ui-router-visualizer`.
+With help of `ui-router-visualizer`, you can explore the state tree in a visual graph.
 
 ```
 npm install --save ui-router-visualizer
 ```
 
-And declare it in `ui-router-visualizer`.
+Add the following codes to *app.run.js*.
 
 ```
 import * as vis from 'ui-router-visualizer';
