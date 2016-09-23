@@ -3,7 +3,7 @@
 Gulp Angular generator is simple and stupid, but it does not embrace Angular 1.5 completely now. 
 And I would like use Webpack in the new Angular 1.x project.
 
-AngularClass provides a very simple mininal [NG6-starter](https://github.com/AngularClass/NG6-starter) project with Webpack support. Check the [sample codes](https://github.com/hantsy/angular-es6-sample/vallina) for this post.
+AngularClass provides a very simple mininal [NG6-starter](https://github.com/AngularClass/NG6-starter) project with Webpack support.
 
 ## Create project
 
@@ -590,4 +590,6 @@ The visual graph will be displayed at the bottom of the page.
 
 ![navbar](https://github.com/hantsy/angular-es6-sample/wiki/ui-router-vis.png)
 
+## Source codes
 
+Check the [sample codes](https://github.com/hantsy/angular-es6-sample/vallina).
