@@ -19,11 +19,19 @@ Enter the project root folder, let's have a glance at the proejct structure.
 
 The *client* holds all source codes of this project.
 
-Under *client*, there is *index.html* file which is the entry of this application. 
+Under *client*, there is *index.html* file which is the entry of this application, and also inlcudes two folders: *common* and *components*. 
 
 The *common* folder is the common place to store *services*, *components*, *driectives* etc which can be shared for the whole application scope.
 
-And the *components* is the place for all page oriented components.
+And *components* folder is the place to save all page oriented components files.
+
+Firstly you have to install all dependencies. Execute the following command in the project root folder.
+
+```
+npm install
+```
+
+Try to run `gulp serve` to run this application immediately. Anytime you can navigate to [http://localhost:3000](http://localhost:3000) to play the running application.
 
 By default, NG6-stater also provides a simple Gulp task(`gulp component`) to generate components quickly.
 
@@ -49,7 +57,9 @@ Each component specific folder includes serveral files. As an example, let's hav
 
 ## Reorganize the source codes
 
-ES6 module can determine *index.js* and load them without specifying index in the path. eg. 
+Follow this [Angular style guide](https://github.com/toddmotto/angular-styleguide), which describes ES6 and Angular 1.5 component especially.
+
+ES6 module is easy to origanise the source codes. It could autoload *index.js* in folders and no need to specify index in the path. eg. 
 
 ```
 import CommonModule from './common/';  
@@ -92,7 +102,7 @@ let navbarModule = angular.module('app.common.components.navbar', [
 export default navbarModule;
 ```
 
-And in the *common/components/index.js* file, *navbar* is imported, and define a new Angular Module which depends on this *navbar* module.
+And in the *common/components/index.js* file, *navbar* is imported, and it defines a new Angular Module which depends on this *navbar* module.
 
 ```javascript
 import angular from 'angular';
@@ -134,7 +144,7 @@ App
      |--Navbar
 ```
 
-By the way, I also like do clean on the *app.js*. 
+By the way, I also want to do some clean work on the *app.js*. 
 
 Extract the content of `app.constant()`, `app.run()`, `app.config()` from *app.js* into standalone files.
 
@@ -233,25 +243,33 @@ angular.module('app', requires)
   .run(AppRun);
 ```
 
-As you see, it is more clear now. I also have added some extra resources into this project, you have to install them via NPM.
+As you see, it looks more clear now. 
+
+You could have noticed I have added some extra resources into this project, such as Bootstrap, FontAwesome etc.
 
 ## Add extra resources
 
-By default, the NG6-starter repository includes `angular`, `angular-ui-router` from Angular UI team.
+By default, the NG6-starter repository includes `angular`(from official AngularJS) and `angular-ui-router`(from Angular UI team).
 
-Add extra Angular NPM packages into this project.
+Install other Angular NPM packages into this project.
 
 ```
-npm install --save angular-messages angular-touch angular-toastr angular-animate
+npm install --save angular-messages angular-touch angular-animate
 ```
 
-Add the latest Bootstrap and FontAwesome into project.
+Install `angular-toastr` which is toastr integration for Angular. We will use it raise notification messsages to client when we perform some actions.
+
+```
+npm install --save angular-toastr
+```
+
+Install Bootstrap and FontAwesome.
 
 ```
 npm install --save font-awesome bootstrap@4.0.0-alpha4 jquery tether
 ```
 
-We use the latest Bootstrap 4.0 here, currently it is still in development stage. 
+We use the latest Bootstrap 4.0 here, currently it is still in active development. So maybe some breaking changes will be included in future. 
 
 If you encounter Bootstrap errors like "Bootstrap requires JQuery" etc. when run this project, even you have import them in the app.js file, try to add the following configuration into **webpack.config.file** to overcome this issue.
 
@@ -266,18 +284,17 @@ plugins:[
       "window.Tether": 'tether'
     }),
 	...
-	
 ```
 
-Another problem you could encounter is the css font file loading errors.
+Another issue you could see is the css font file loading errors.
 
-Install `css-loader`, `file-loader` and `url-loader`.
+Install webpack plugins: `css-loader`, `file-loader` and `url-loader`.
 
 ```
 npm install --save-dev css-loader file-loader url-loader
 ``` 
 
-Add these loaders in **webpack.config.file**.
+Declare these loaders in **webpack.config.file**.
 
 ```
 module: {
@@ -287,13 +304,13 @@ module: {
 		{ test: /\.(png|woff|woff2|eot|ttf|svg)(\?v=[0-9]\.[0-9]\.[0-9])?$/, loader: 'url-loader?limit=100000' }
 ```	  
 
-Till now, we have added essential resources to this project. 
+Till now, we have added essential resources into this project. 
 
 ## Component
 
 We have created several components in before steps.
 
-In Angular 1.5, a component can be defined as an ES6 object and register it via `angular.component()`.
+In Angular 1.5, a component can be defined as an object and register it via `angular.component()`.
 
 Check the content of *posts.component.js* file. It define an object named `postsComponent`:
 
@@ -355,7 +372,7 @@ class PostsController {
 export default PostsController;
 ```
 
-In concept, Angular 1.5 component is very close to Angular 2, which make Angular 2 upgrading way looks more smooth. `$onInit` and `$onDestroy` is the component lifecycle hook methods.
+In concept, Angular 1.5 component is very close to Angular 2, which make upgrading to Angular 2 looks more smooth. An component has several lifecycle hooks, such as `$onInit`, `$onChange`, `$onDestroy`, `$postLink` etc. 
 
 Let's have a look at posts template file: *posts.html*.
 
@@ -404,7 +421,7 @@ let postsComponent = {
 };
 ```
 
-In order to run project and preview the result of posts compoent in browser. You have to configure routing of posts.
+In order to run project and preview the result of posts compoent in browser. You have to configure routing of posts component.
 
 ## Route
 
@@ -412,7 +429,7 @@ In this project, we use `angular-ui-router` instead of the  Angular official rou
 
 For example:
 
-1. It contains a state machine to manage the routings.
+1. It contains a state machine to manage routings.
 2. It supports nested multi-views.
 
 **app** component is the root component of this application. 
@@ -513,7 +530,7 @@ let postsModule = angular.module('posts', [commonSevices, uiRouter])
 export default postsModule;
 ```
 
-We have added route link in posts component template.
+We have added route link in *posts.html*.
 
 For example:
 
