@@ -173,7 +173,7 @@ class EditPostController {
 export default EditPostController;
 ```
 
-When route to edit-post, it should accept a `id` parameter. Inject `$stateParams`, all path parameters can be accessed via this object.
+When route to edit-post, it should accept a `id` parameter. Inject `$stateParams` in constructor funcation, all path parameters can be accessed via this object.
 
 In the `$onInit` method, it calls `Post.get()` to get a post by id.
 
