@@ -28,6 +28,7 @@ class Post {
 
 In `posts.controller.js` and call `getAllPosts` to get all posts data.
 
+```javascript
 class PostsController {
   constructor(Post) {
     'ngInject';
@@ -41,10 +42,11 @@ class PostsController {
 	this.posts=this._Post.getAllPosts();
   }
 }  
+```
 	
-Note, `ngInject` in this constructor will tell Webpack  to use ngAnotate to wire its dependencies when loading this class.
+Note, `ngInject` in this constructor will tell Webpack  to use **ngAnnotate** to wire its dependencies when loading this class.
 
-In order to make this Post is injectable here, you have to declare it as an **Angular service**.
+In order to make this `Post` is injectable here, you have to declare it as an **Angular service**.
 
 Add the following codes into `common/services/index.js`.
 
@@ -55,10 +57,9 @@ let commonServicesModule = angular.module('app.common.services', [])
   //...
   .service('Post', PostService)
   /...
-
 ```
 
-Add commonServices as a dependency of posts module.
+Add *commonServices* as a dependency of posts module.
 
 ```javascript
 let postsModule = angular.module('posts', 
@@ -81,7 +82,7 @@ Next, let's fetch data from remote APIs.
 
 Angular has built-in `$http` service to shake hands with remote APIs.
 
-To demonstrate HTTP interaction, I used another [REST API sample project](http://localhost:8080/blog-api-cdi/api) I created as backend APIs.
+To demonstrate HTTP interaction, I used another [Java EE 7/Jaxrs REST API sample project](https://github.com/hantsy/angularjs-ee7-sample) I created to serve as backend APIs.
 
 There are some variants in this repository, we used the **cdi** in this project. 
 
