@@ -119,11 +119,11 @@ The controller alias as `$ctrl`, and uses a *ng-submit* directive to submit form
 
 It also includes form validation, *title* is a required field, and *content* is required and min-length of the content is set to 10. Here I used `ng-minlength` directive, the HTML 5 minlength attribute should also work.
 
-Each field has some status to describes input field state change, it could be *valid*, *invalid*, *touched*, *untouched*, *dirty*, *pristine*. The status value can be accessed via expression: <form name>.<field name>.$<status>.
+Each field has some status to describes input field state change, it could be *valid*, *invalid*, *touched*, *untouched*, *dirty*, *pristine*. The status value can be accessed via expression: `<form name>.<field name>.$<status>`.
 
-There are also some status value available for the form, such as *valid*, *invalid*, *pending*, *submitted*, *dirty*, *pristine* etc. It can be accessed by <form name>.$<status>.
+There are also some status value available for the form, such as *valid*, *invalid*, *pending*, *submitted*, *dirty*, *pristine* etc. It can be accessed by `<form name>.$<status>`.
 
-And if the form validation failed, the error info can be gathered via expression: <form name>.<field name>.$error.
+And if the form validation failed, the error info can be gathered via expression: `<form name>.<field name>.$error`.
 
 With the help of **ngMessages**, we can decide how to show or hide the validation failure messages.
 
