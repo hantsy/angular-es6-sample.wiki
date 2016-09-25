@@ -456,6 +456,23 @@ requiresAuth: true
 
 It tell these states are not required to be authenticated.
 
+Finally, observes the state change event in `AppRun`.
+
+```javascript
+  //processing auth redirecting
+  $transitions.onStart({
+    to: (state) => {
+      return !!state.data.requiresAuth;
+    }
+  }, function (trans) {
+    var $state = trans.router.stateService;
+    var _Auth = trans.injector().get('Auth');
+
+    _Auth.ensureAuthIs(true);
+
+  });
+```
+
 Now try to click new-post link in the navbar when you are not authenticated, it will redirect to signin page.
 
 Add signin, signup and logout button/links in *navbar.html*.
@@ -471,7 +488,67 @@ Add signin, signup and logout button/links in *navbar.html*.
   </ul>
 ```
 
-`show-authed` directive determines when to show or hide button/links according to the authentication info.
+Unlike signup action, it is a simple link, *signin* and *logout* call controller methods: `onSignin` and  `onLogout`.
+
+```javascript
+class NavbarController {
+  constructor($scope) {
+    'ngInject';
+	
+    this._$scope = $scope;
+    this.name = 'navbar';
+  }
+
+  $onInit() {
+    console.log("initializing NavbarController...");
+  }
+
+  $onDestroy() {
+    console.log("destroying NavbarController...");
+  }
+  onSignin() {
+    console.log("on signin...");
+    this._$scope.$emit("event:signinRequest");
+  }
+
+  onLogout() {
+    console.log("on logout...");
+    this._$scope.$emit("event:logoutRequest");
+  }
+}
+
+export default NavbarController;
+```
+
+In these methods, we also do not use `$state` to route the target state. We use Angular event publisher/subcribers to archive the purpose.
+
+If you are writing the legacy Angular application, you could know well about the `$scope`.
+
+In Angular $scopes are treeable, there is a `$rootScope` of an application, and all `$scope`s are inherited from it. Every `$scope` has a `$parent` property to access its parent scope, except `$rootScope`.
+
+`$scope` has two methods to fire an event.
+
+* `$scope.emit` will fire an event *up* the scope.
+* `$scope.broadcast` will fire an event *down* scope.
+
+`$scope.on` will observes events.
+
+We use `emit` in our case, and we can use `$rootScope` to observe these events in `AppRun`.
+
+```javascript
+  $rootScope.$on("event:signinRequest", function (event, data) {
+    console.log("receviced:signinRequest");
+    $state.go('app.signin');
+  });
+
+  $rootScope.$on("event:logoutRequest", function (event, data) {
+    console.log("receviced:logoutRequest");
+    Auth.logout();
+    $state.go('app.signin');
+  });
+```
+
+In the navbar component, `show-authed` directive determines if show or hide button/links according to the authentication info.
 
 Have a look at the *show-authed.directive.js* under *common/diretives/* folder.
 
