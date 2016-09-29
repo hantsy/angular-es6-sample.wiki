@@ -84,9 +84,9 @@ Angular has built-in `$http` service to shake hands with remote APIs.
 
 To demonstrate HTTP interaction, I used another [Java EE 7/Jaxrs REST API sample project](https://github.com/hantsy/angularjs-ee7-sample) I created to serve as backend APIs.
 
-There are some variants in this repository, we used the **cdi** in this project. 
+There are some variants in this repository, we used the **cdi** one in this project. 
 
-Deploy it into Wildfly application server, it serves several APIs for use.
+Follow the [Getting started guide](https://github.com/hantsy/angularjs-ee7-sample/wiki/1-create-project-from-maven) to deploy it into a running Wildfly 10.x, it serves several APIs for use.
 
 |Uri|Http Method|Request|Response|Description|
 |---|---|---|---|---|
