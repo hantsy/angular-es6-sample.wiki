@@ -11,4 +11,4 @@ Welcome to the angular-es6-sample wiki!
 
 ## Misc
 
-* [Replace ng-annotate with babel-plugin-angularjs-annotate](./update-nginject.md)
+* [Replace ng-annotate with babel-plugin-angularjs-annotate](https://github.com/hantsy/angular-es6-sample/wiki/update-nginject)
