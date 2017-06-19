@@ -24,9 +24,9 @@ It is easy to configure it in the babel configuration file, there is a `.babelrc
 
 The **explicitOnly** option force you to use `ngInject` or `/*@ngInject*/` to handle the dependency injection.
 
-We have used `ngInject` in all of our codes to process dependency injection explicitly, there is no need to change the codes.
+I have used `ngInject` in all of [the smaple codes](https://github.com/hantsy/angular-es6-sample) to process dependency injection explicitly, there is no need to change the codes.
 
-In the former codes, we configured a webpack loader named `ng-annotate-loader` to process `ngInject` via ng-annotate in webpack.conf file, it is no use and can be removed now.
+In the former codes, I configured a webpack loader named `ng-annotate-loader` to process `ngInject` via ng-annotate in webpack.conf file, it is no use and can be removed now.
 
 Remove `ng-annotate-loader`.
 
