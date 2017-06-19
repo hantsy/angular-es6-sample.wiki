@@ -8,3 +8,7 @@ Welcome to the angular-es6-sample wiki!
 * [Jwt token based Authentication](https://github.com/hantsy/angular-es6-sample/wiki/auth)
 * [Container/Presenter pattern](https://github.com/hantsy/angular-es6-sample/wiki/container)
 * [I18n with Angular Translate](https://github.com/hantsy/angular-es6-sample/wiki/i18n)
+
+## Misc
+
+* [Replace ng-annotate with babel-plugin-angularjs-annotate](./update-nginject.md)
